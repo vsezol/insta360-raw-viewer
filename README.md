@@ -8,12 +8,12 @@ right in your browser. No backend, no upload: the file never leaves your machine
 
 ## What it does
 
-- 📷 Shows **both fisheye lenses** raw and undistorted (Lens A / Lens B)
-- 📊 Decodes the **Insta360 telemetry trailer** — gyro, accel, exposure, camera
+- Shows both fisheye lenses raw and undistorted (Lens A / Lens B)
+- Decodes the Insta360 telemetry trailer — gyro, accel, exposure, camera
   metadata — synced to the current frame
-- 🎞️ Frame-accurate **scrubbing, stepping, and variable-speed playback**
-- 💾 **Save** either lens of the current frame as PNG
-- 🔒 **100% local** — everything runs in the browser
+- Frame-accurate scrubbing, stepping, and variable-speed playback
+- Save either lens of the current frame as PNG
+- Fully local — everything runs in the browser
 
 ## Run it
 
