@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insta360 Viewer</title>
+    <!-- Water CSS: classless base styling. Layout overrides live in styles.css. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css" />
+    <!-- Material Symbols (icon font) — used for all UI icons. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        Insta360 Viewer
+        <span
+          class="help material-symbols-outlined"
+          tabindex="0"
+          role="note"
+          aria-label="About this tool"
+          data-tip="Open an Insta360 .insv file locally and inspect the raw dual-fisheye frames and telemetry. Everything runs in your browser — the file is never uploaded. Best in Chrome or Edge; requires a secure context (localhost or HTTPS)."
+          >help</span
+        >
+      </h1>
+    </header>
+
+    <main>
+      <aside id="sidebar">
+        <label class="file-btn" for="file">Open file…</label>
+        <input id="file" type="file" accept=".insv,.mp4,.mov,video/mp4" />
+        <p id="fileName" class="file-name" hidden></p>
+        <p id="status" role="status" aria-live="polite"></p>
+        <section id="meta" aria-label="Telemetry and metadata"></section>
+      </aside>
+
+      <section id="stage">
+        <p class="empty-hint">Choose an <code>.insv</code> file to begin</p>
+        <div class="lenses">
+          <figure>
+            <figcaption>
+              <span id="labelA">Lens A</span>
+              <button id="saveA" class="icon-btn material-symbols-outlined" type="button" title="Save Lens A as PNG" aria-label="Save Lens A as PNG">download</button>
+            </figcaption>
+            <div class="canvas-wrap"><canvas id="lensA" width="1000" height="1000"></canvas></div>
+          </figure>
+          <figure>
+            <figcaption>
+              <span id="labelB">Lens B</span>
+              <button id="saveB" class="icon-btn material-symbols-outlined" type="button" title="Save Lens B as PNG" aria-label="Save Lens B as PNG">download</button>
+            </figcaption>
+            <div class="canvas-wrap"><canvas id="lensB" width="1000" height="1000"></canvas></div>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer id="controls">
+      <button id="prev" class="material-symbols-outlined" type="button" title="Previous frame (← or ,)" aria-label="Previous frame">chevron_left</button>
+      <button id="playPause" class="material-symbols-outlined" type="button" title="Play / Pause (Space)" aria-label="Play / Pause">play_arrow</button>
+      <button id="next" class="material-symbols-outlined" type="button" title="Next frame (→ or .)" aria-label="Next frame">chevron_right</button>
+      <input id="scrubber" type="range" min="0" max="0" step="1" value="0" aria-label="Frame position" />
+      <span id="frameInfo">frame 0 / 0</span>
+      <label class="speed">Speed
+        <select id="speed" title="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </label>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
